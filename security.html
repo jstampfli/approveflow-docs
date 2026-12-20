@@ -22,7 +22,7 @@
     <ul>
       <li><strong>Runs on Atlassian (Forge):</strong> Serverless execution on Atlassian Forge (<code>nodejs24.x</code>, <code>arm64</code>) with zero <code>permissions.external</code> egress rules.</li>
       <li><strong>Strict Content Security Policy:</strong> Zero <code>unsafe-inline</code> or <code>unsafe-eval</code> directives; zero inline styles verified by automated Playwright E2E.</li>
-      <li><strong>Least-Privilege Scopes:</strong> Only <code>read:page:confluence</code>, <code>read:space:confluence</code>, <code>read:confluence-user</code>, and <code>storage:app</code>.</li>
+      <li><strong>Least-Privilege Scopes:</strong> Only <code>read:page:confluence</code>, <code>read:space:confluence</code>, <code>read:confluence-user</code>, <code>read:content-details:confluence</code>, and <code>storage:app</code>.</li>
       <li><strong>User-Context Authorization:</strong> 100% <code>.asUser()</code> Confluence API calls; zero <code>.asApp()</code> escalation.</li>
       <li><strong>Input Validation &amp; Injection Safety:</strong> Zod schema validation on every Forge resolver, React escaped rendering, and RFC 4180 CSV formula-injection neutralization.</li>
       <li><strong>Zero PII Logging:</strong> ESLint enforces <code>no-console</code> across backend handlers so no customer content is ever written to Forge logs.</li>
