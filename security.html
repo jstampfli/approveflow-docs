@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Security Architecture — ApproveFlow (SMHGL)</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; color: #0F172A; background: #F8FAFC; line-height: 1.6; }
+    header { background: #0F172A; color: #FFF; padding: 20px 32px; }
+    nav { max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    nav a { color: #CBD5E1; text-decoration: none; margin-left: 16px; }
+    .brand { color: #FFF; font-weight: 800; text-decoration: none; }
+    main { max-width: 860px; margin: 0 auto; padding: 40px 24px 64px; background: #FFF; border: 1px solid #E2E8F0; border-radius: 10px; margin-top: 28px; }
+    h1 { margin-top: 0; }
+    footer { max-width: 860px; margin: 24px auto 48px; padding: 0 24px; color: #64748B; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header><nav><a class="brand" href="index.html">ApproveFlow · SMHGL</a><div><a href="docs.html">Docs</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></div></nav></header>
+  <main>
+    <h1>Security Architecture</h1>
+    <ul>
+      <li><strong>Runs on Atlassian (Forge):</strong> Serverless execution on Atlassian Forge (<code>nodejs24.x</code>, <code>arm64</code>) with zero <code>permissions.external</code> egress rules.</li>
+      <li><strong>Strict Content Security Policy:</strong> Zero <code>unsafe-inline</code> or <code>unsafe-eval</code> directives; zero inline styles verified by automated Playwright E2E.</li>
+      <li><strong>Least-Privilege Scopes:</strong> Only <code>read:page:confluence</code>, <code>read:space:confluence</code>, <code>read:confluence-user</code>, and <code>storage:app</code>.</li>
+      <li><strong>User-Context Authorization:</strong> 100% <code>.asUser()</code> Confluence API calls; zero <code>.asApp()</code> escalation.</li>
+      <li><strong>Input Validation &amp; Injection Safety:</strong> Zod schema validation on every Forge resolver, React escaped rendering, and RFC 4180 CSV formula-injection neutralization.</li>
+      <li><strong>Zero PII Logging:</strong> ESLint enforces <code>no-console</code> across backend handlers so no customer content is ever written to Forge logs.</li>
+    </ul>
+    <p>Report security vulnerabilities to <a href="mailto:jordanstampfli@gmail.com">jordanstampfli@gmail.com</a>.</p>
+  </main>
+  <footer>&copy; 2026 SMHGL · Security Contact: <a href="mailto:jordanstampfli@gmail.com">jordanstampfli@gmail.com</a></footer>
+</body>
+</html>
